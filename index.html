@@ -83,6 +83,7 @@ footer{margin-top:3rem}footer svg{display:block;width:100%;height:5rem}
 <div class="grp item"><h3>Endereço</h3><p id="end">Avenida Engenheiro Mario Pinto de Castro, 64, Recanto da Sereia (Praia d'Ulé), Guarapari - ES</p>
 <p>Para chegar, use o botão do mapa. Se você digitar o endereço, o aplicativo pode indicar um ponto errado da avenida.</p>
 <div class="bs"><a class="b" href="https://www.google.com/maps/search/?api=1&amp;query=-20.5327341%2C-40.3789504" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a><button class="b js" id="copy" type="button">Copiar endereço e localização</button></div></div>
+<div class="grp item"><h3>Wi-Fi</h3><p>A casa ainda não tem Wi-Fi. Durante a estadia, use a internet do seu celular.</p></div>
 <div class="grp item"><h3>Coleta de lixo</h3><ol class="week" aria-label="Dias de coleta: terça, quinta e sábado"><li data-d="0">dom</li><li data-d="1">seg</li><li data-d="2" class="on">ter</li><li data-d="3">qua</li><li data-d="4" class="on">qui</li><li data-d="5">sex</li><li data-d="6" class="on">sáb</li></ol>
 <p>A coleta ocorre às terças, quintas e sábados. Pedimos que o lixo seja colocado pela manhã, junto ao muro em frente à casa, nesses dias. Agradecemos a colaboração de todos para manter a casa e a vizinhança limpas e agradáveis.</p></div>
 <div class="grp"><h3>Orientações de convivência</h3><ul class="plain"><li class="item">Cuide da casa e dos utensílios disponibilizados.</li><li class="item">Respeite os vizinhos e mantenha o volume de músicas e conversas em níveis adequados, especialmente à noite.</li><li class="item">Evite desperdícios de água e energia elétrica.</li><li class="item">Ao sair, verifique se portas e janelas estão devidamente fechadas.</li><li class="item">Não descarte óleo de cozinha na pia.</li><li class="item">Caso algum equipamento apresente problemas, comunique aos anfitriões.</li></ul></div>
@@ -200,7 +201,7 @@ $('#avisos').innerHTML=av.map(function(a){return '<li>'+a+'</li>'}).join('');
 $('#dia').textContent='Hoje é '+dias[wd];$('.hoje').hidden=false;
 $('.week [data-d="'+wd+'"]').classList.add('hj');
 // Busca
-var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘]/g,'')};
+var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’‘-]/g,'')};
 var secs=all('main section'),items=all('main .item').map(function(el){
  var g=el.closest('.grp'),s=el.closest('section'),h3=g&&g.querySelector('h3');
  return{el:el,t:norm(el.textContent+' '+(h3?h3.textContent:'')+' '+s.querySelector('h2').textContent).replace(/\(praia dule\)/g,'dule')}});
